@@ -28,6 +28,12 @@ def main() -> None:
     # stops being the notification the contest asks for.
     if not ENTRY.startswith("Restart required:"):
         raise ValueError("entry must open as a restart popup")
+    # The joke is the gap between what closes and what the update
+    # fixes, so both halves have to stay in the line.
+    if "will close in 10 minutes" not in ENTRY:
+        raise ValueError("entry must keep the closing countdown")
+    if not ENTRY.endswith("an icon you have never seen."):
+        raise ValueError("entry must end on the unseen icon")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
